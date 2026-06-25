@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/ownerHomeFragment"
+        android:icon="@drawable/ic_home"
+        android:title="Home" />
+
+    <item
+        android:id="@+id/ownerTractorsFragment"
+        android:icon="@drawable/ic_tractor"
+        android:title="Tractors" />
+
+    <item
+        android:id="@+id/ownerRequestsFragment"
+        android:icon="@drawable/ic_list"
+        android:title="Requests" />
+
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@drawable/ic_person"
+        android:title="Profile" />
+
+</menu>

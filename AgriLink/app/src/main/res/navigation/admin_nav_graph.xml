@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/admin_nav_graph"
+    app:startDestination="@id/adminDashboardFragment">
+
+    <fragment
+        android:id="@+id/adminDashboardFragment"
+        android:name="com.agrilink.app.fragments.admin.AdminDashboardFragment"
+        android:label="Dashboard" />
+
+    <fragment
+        android:id="@+id/adminUsersFragment"
+        android:name="com.agrilink.app.fragments.admin.AdminUsersFragment"
+        android:label="Users" />
+
+    <fragment
+        android:id="@+id/adminTractorsFragment"
+        android:name="com.agrilink.app.fragments.admin.AdminTractorsFragment"
+        android:label="Tractors" />
+
+    <fragment
+        android:id="@+id/adminBookingsFragment"
+        android:name="com.agrilink.app.fragments.admin.AdminBookingsFragment"
+        android:label="Bookings" />
+
+</navigation>

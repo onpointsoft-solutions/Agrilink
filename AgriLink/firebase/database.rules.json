@@ -1,0 +1,155 @@
+{
+  "rules": {
+
+    // =============================================
+    // USERS — each user can only read/write their own profile
+    // =============================================
+    "Users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('Users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null && (auth.uid === $uid || root.child('Users').child(auth.uid).child('role').val() === 'admin')",
+
+        // Prevent users from changing their own role (only admin can)
+        "role": {
+          ".write": "root.child('Users').child(auth.uid).child('role').val() === 'admin'"
+        },
+        "isSuspended": {
+          ".write": "root.child('Users').child(auth.uid).child('role').val() === 'admin'"
+        }
+      }
+    },
+
+    // =============================================
+    // FARMERS — readable by owners (for booking info), writable by the farmer
+    // =============================================
+    "Farmers": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+
+    // =============================================
+    // OWNERS — publicly readable, writable by owner only
+    // =============================================
+    "Owners": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+
+    // =============================================
+    // TRACTORS — publicly readable, owners manage their own tractors
+    // =============================================
+    "Tractors": {
+      ".read": "auth != null",
+
+      "$tractorId": {
+        ".write": "auth != null && (data.child('ownerId').val() === auth.uid || !data.exists() || root.child('Users').child(auth.uid).child('role').val() === 'admin')",
+
+        // Allow rating updates from any authenticated user (via review flow)
+        "rating": {
+          ".write": "auth != null"
+        },
+        "totalRatings": {
+          ".write": "auth != null"
+        }
+      }
+    },
+
+    // =============================================
+    // BOOKINGS — farmers create bookings, owners can update status
+    // =============================================
+    "Bookings": {
+      ".read": "auth != null",
+
+      "$bookingId": {
+        // Farmer can create booking; owner can update status fields
+        ".write": "auth != null && (
+          !data.exists() ||
+          data.child('farmerId').val() === auth.uid ||
+          data.child('ownerId').val() === auth.uid ||
+          root.child('Users').child(auth.uid).child('role').val() === 'admin'
+        )",
+
+        // Farmers can only cancel (set to 'cancelled'), not change to other statuses
+        "status": {
+          ".validate": "
+            (data.parent().child('farmerId').val() === auth.uid &&
+              newData.val() === 'cancelled') ||
+            data.parent().child('ownerId').val() === auth.uid ||
+            root.child('Users').child(auth.uid).child('role').val() === 'admin'
+          "
+        }
+      }
+    },
+
+    // =============================================
+    // NOTIFICATIONS — users can only see their own notifications
+    // =============================================
+    "Notifications": {
+      "$userId": {
+        ".read": "auth != null && auth.uid === $userId",
+        ".write": "auth != null"  // any logged-in user can write notifications to others
+      }
+    },
+
+    // =============================================
+    // REVIEWS — any farmer can write, all can read
+    // =============================================
+    "Reviews": {
+      ".read": "auth != null",
+      "$reviewId": {
+        ".write": "auth != null && (
+          !data.exists() ||
+          data.child('farmerId').val() === auth.uid ||
+          root.child('Users').child(auth.uid).child('role').val() === 'admin'
+        )"
+      }
+    },
+
+    // =============================================
+    // CHATS — only participants can read/write
+    // =============================================
+    "Chats": {
+      "$chatId": {
+        ".read": "auth != null",
+        "messages": {
+          "$messageId": {
+            ".write": "auth != null && (
+              newData.child('senderId').val() === auth.uid ||
+              data.child('senderId').val() === auth.uid ||
+              data.child('receiverId').val() === auth.uid
+            )"
+          }
+        }
+      }
+    },
+
+    "ChatRooms": {
+      ".read": "auth != null",
+      "$chatId": {
+        ".write": "auth != null"
+      }
+    },
+
+    // =============================================
+    // FAVORITES — users manage their own favorites
+    // =============================================
+    "Favorites": {
+      "$userId": {
+        ".read": "auth != null && auth.uid === $userId",
+        ".write": "auth != null && auth.uid === $userId"
+      }
+    },
+
+    // =============================================
+    // SETTINGS — admin only
+    // =============================================
+    "Settings": {
+      ".read": "auth != null && root.child('Users').child(auth.uid).child('role').val() === 'admin'",
+      ".write": "auth != null && root.child('Users').child(auth.uid).child('role').val() === 'admin'"
+    }
+  }
+}

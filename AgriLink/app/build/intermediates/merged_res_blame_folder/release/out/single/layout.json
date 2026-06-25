@@ -1,0 +1,142 @@
+[
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/item_notification.xml",
+        "source": "com.agrilink.app-main-66:/layout/item_notification.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/item_owner_tractor.xml",
+        "source": "com.agrilink.app-main-66:/layout/item_owner_tractor.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/activity_login.xml",
+        "source": "com.agrilink.app-main-66:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/fragment_farmer_home.xml",
+        "source": "com.agrilink.app-main-66:/layout/fragment_farmer_home.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/activity_chat.xml",
+        "source": "com.agrilink.app-main-66:/layout/activity_chat.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/dialog_rating.xml",
+        "source": "com.agrilink.app-main-66:/layout/dialog_rating.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/fragment_farmer_requests.xml",
+        "source": "com.agrilink.app-main-66:/layout/fragment_farmer_requests.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/fragment_profile.xml",
+        "source": "com.agrilink.app-main-66:/layout/fragment_profile.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/fragment_admin_tractors.xml",
+        "source": "com.agrilink.app-main-66:/layout/fragment_admin_tractors.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/item_chat_message_sent.xml",
+        "source": "com.agrilink.app-main-66:/layout/item_chat_message_sent.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/activity_owner_main.xml",
+        "source": "com.agrilink.app-main-66:/layout/activity_owner_main.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/item_onboarding.xml",
+        "source": "com.agrilink.app-main-66:/layout/item_onboarding.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/activity_add_edit_tractor.xml",
+        "source": "com.agrilink.app-main-66:/layout/activity_add_edit_tractor.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/fragment_owner_home.xml",
+        "source": "com.agrilink.app-main-66:/layout/fragment_owner_home.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/activity_forgot_password.xml",
+        "source": "com.agrilink.app-main-66:/layout/activity_forgot_password.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/activity_profile.xml",
+        "source": "com.agrilink.app-main-66:/layout/activity_profile.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/activity_admin_main.xml",
+        "source": "com.agrilink.app-main-66:/layout/activity_admin_main.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/fragment_notifications.xml",
+        "source": "com.agrilink.app-main-66:/layout/fragment_notifications.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/activity_map.xml",
+        "source": "com.agrilink.app-main-66:/layout/activity_map.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/fragment_owner_tractors.xml",
+        "source": "com.agrilink.app-main-66:/layout/fragment_owner_tractors.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/activity_booking.xml",
+        "source": "com.agrilink.app-main-66:/layout/activity_booking.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/item_booking.xml",
+        "source": "com.agrilink.app-main-66:/layout/item_booking.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/item_admin_user.xml",
+        "source": "com.agrilink.app-main-66:/layout/item_admin_user.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/activity_splash.xml",
+        "source": "com.agrilink.app-main-66:/layout/activity_splash.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/activity_register.xml",
+        "source": "com.agrilink.app-main-66:/layout/activity_register.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/activity_onboarding.xml",
+        "source": "com.agrilink.app-main-66:/layout/activity_onboarding.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/activity_farmer_main.xml",
+        "source": "com.agrilink.app-main-66:/layout/activity_farmer_main.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/fragment_admin_dashboard.xml",
+        "source": "com.agrilink.app-main-66:/layout/fragment_admin_dashboard.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/item_review.xml",
+        "source": "com.agrilink.app-main-66:/layout/item_review.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/activity_tractor_detail.xml",
+        "source": "com.agrilink.app-main-66:/layout/activity_tractor_detail.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/fragment_admin_bookings.xml",
+        "source": "com.agrilink.app-main-66:/layout/fragment_admin_bookings.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/item_tractor.xml",
+        "source": "com.agrilink.app-main-66:/layout/item_tractor.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/item_chat_message_received.xml",
+        "source": "com.agrilink.app-main-66:/layout/item_chat_message_received.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/fragment_admin_users.xml",
+        "source": "com.agrilink.app-main-66:/layout/fragment_admin_users.xml"
+    },
+    {
+        "merged": "com.agrilink.app-mergeReleaseResources-64:/layout/fragment_owner_requests.xml",
+        "source": "com.agrilink.app-main-66:/layout/fragment_owner_requests.xml"
+    }
+]

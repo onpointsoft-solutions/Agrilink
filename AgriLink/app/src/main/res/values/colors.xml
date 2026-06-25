@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Primary Colors (AgriLink Green) -->
+    <color name="primary_green">#2E7D32</color>
+    <color name="primary_green_dark">#1B5E20</color>
+    <color name="primary_green_light">#A5D6A7</color>
+    <color name="primary_green_surface">#E8F5E9</color>
+
+    <!-- Secondary Colors (AgriLink Orange) -->
+    <color name="secondary_orange">#FB8C00</color>
+    <color name="secondary_orange_dark">#E65100</color>
+    <color name="secondary_orange_light">#FFD54F</color>
+
+    <!-- Neutrals -->
+    <color name="white">#FFFFFF</color>
+    <color name="background">#F5F5F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="divider">#E0E0E0</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_hint">#9E9E9E</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Status Colors -->
+    <color name="status_pending">#FFF9C4</color>        <!-- Yellow -->
+    <color name="status_pending_text">#F57F17</color>
+    <color name="status_accepted">#BBDEFB</color>       <!-- Blue -->
+    <color name="status_accepted_text">#1565C0</color>
+    <color name="status_in_progress">#FFE0B2</color>    <!-- Orange -->
+    <color name="status_in_progress_text">#E65100</color>
+    <color name="status_completed">#C8E6C9</color>      <!-- Green -->
+    <color name="status_completed_text">#2E7D32</color>
+    <color name="status_cancelled">#FFCDD2</color>      <!-- Red -->
+    <color name="status_cancelled_text">#C62828</color>
+
+    <!-- Error -->
+    <color name="error_red">#D32F2F</color>
+
+    <!-- Bottom Navigation -->
+    <color name="bottom_nav_selected">#2E7D32</color>
+    <color name="bottom_nav_unselected">#9E9E9E</color>
+    <!-- Input field stroke -->
+    <color name="text_input_stroke">#BDBDBD</color>
+
+    <!-- Notification -->
+    <color name="notification_unread_bg">#F1F8E9</color>
+
+    <!-- Chat bubbles -->
+    <color name="chat_sent_bg">#DCF8C6</color>
+    <color name="chat_received_bg">#FFFFFF</color>
+
+    <!-- Card background -->
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_bg_green">#E8F5E9</color>
+    <color name="card_bg_orange">#FFF3E0</color>
+
+</resources>

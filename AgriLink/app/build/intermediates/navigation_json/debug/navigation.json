@@ -1,0 +1,17 @@
+[
+  {
+    "name": "admin_nav_graph",
+    "navigationXmlIds": [],
+    "deepLinks": []
+  },
+  {
+    "name": "farmer_nav_graph",
+    "navigationXmlIds": [],
+    "deepLinks": []
+  },
+  {
+    "name": "owner_nav_graph",
+    "navigationXmlIds": [],
+    "deepLinks": []
+  }
+]

@@ -1,10 +1,15 @@
 package com.agrilink.app.activities
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.location.Geocoder
 import android.os.Bundle
 import android.widget.ArrayAdapter
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.agrilink.app.databinding.ActivityRegisterBinding
 import com.agrilink.app.models.User
 import com.agrilink.app.utils.Constants
@@ -15,6 +20,9 @@ import com.agrilink.app.utils.show
 import com.agrilink.app.utils.showSnackbar
 import com.agrilink.app.utils.trimText
 import com.agrilink.app.viewmodels.AuthViewModel
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
+import java.util.Locale
 
 /**
  * RegisterActivity handles new user registration.
@@ -24,17 +32,74 @@ class RegisterActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityRegisterBinding
     private val authViewModel: AuthViewModel by viewModels()
+    private lateinit var fusedLocationClient: FusedLocationProviderClient
     private var selectedRole = Constants.ROLE_FARMER
+
+    private val requestPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { permissions ->
+        if (permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
+            permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+        ) {
+            detectLocation()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
+
         setupCountyDropdown()
         setupRoleSelection()
         setupClickListeners()
         observeViewModel()
+        checkLocationPermission()
+    }
+
+    private fun checkLocationPermission() {
+        when {
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ) == PackageManager.PERMISSION_GRANTED -> {
+                detectLocation()
+            }
+            else -> {
+                requestPermissionLauncher.launch(
+                    arrayOf(
+                        Manifest.permission.ACCESS_FINE_LOCATION,
+                        Manifest.permission.ACCESS_COARSE_LOCATION
+                    )
+                )
+            }
+        }
+    }
+
+    private fun detectLocation() {
+        try {
+            fusedLocationClient.lastLocation.addOnSuccessListener { location ->
+                location?.let {
+                    val geocoder = Geocoder(this, Locale.getDefault())
+                    val addresses = geocoder.getFromLocation(it.latitude, it.longitude, 1)
+                    if (!addresses.isNullOrEmpty()) {
+                        val county = addresses[0].adminArea
+                        if (county != null) {
+                            val matchedCounty = Constants.COUNTIES.find { c ->
+                                county.contains(c, ignoreCase = true)
+                            }
+                            if (matchedCounty != null) {
+                                binding.actvCounty.setText(matchedCounty, false)
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (e: SecurityException) {
+            // Permission denied
+        }
     }
 
     /**
@@ -73,6 +138,10 @@ class RegisterActivity : AppCompatActivity() {
             if (validateInputs()) {
                 registerUser()
             }
+        }
+
+        binding.countyLayout.setEndIconOnClickListener {
+            checkLocationPermission()
         }
 
         binding.toolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }

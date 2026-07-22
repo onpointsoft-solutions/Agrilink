@@ -1,6 +1,9 @@
 package com.agrilink.app.activities
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.location.Geocoder
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
@@ -8,6 +11,7 @@ import android.widget.ArrayAdapter
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.agrilink.app.R
 import com.agrilink.app.databinding.ActivityAddEditTractorBinding
 import com.agrilink.app.models.Tractor
@@ -21,7 +25,10 @@ import com.agrilink.app.utils.showSnackbar
 import com.agrilink.app.utils.trimText
 import com.agrilink.app.viewmodels.TractorViewModel
 import com.agrilink.app.viewmodels.UserViewModel
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
 import com.bumptech.glide.Glide
+import java.util.Locale
 
 /**
  * AddEditTractorActivity allows owners to add new tractors or edit existing ones.
@@ -33,10 +40,22 @@ class AddEditTractorActivity : AppCompatActivity() {
     private val tractorViewModel: TractorViewModel by viewModels()
     private val userViewModel: UserViewModel by viewModels()
     private lateinit var prefManager: PreferenceManager
+    private lateinit var fusedLocationClient: FusedLocationProviderClient
 
     private var editingTractor: Tractor? = null
     private var selectedImageUri: Uri? = null
     private var ownerName = ""
+
+    // Location permission launcher
+    private val requestPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { permissions ->
+        if (permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
+            permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+        ) {
+            detectLocation()
+        }
+    }
 
     // Image picker launcher
     private val imagePickerLauncher = registerForActivityResult(
@@ -54,14 +73,60 @@ class AddEditTractorActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         prefManager = PreferenceManager(this)
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
         editingTractor = intent.getParcelableExtra(Constants.EXTRA_TRACTOR)
 
         setupToolbar()
         setupDropdowns()
         loadOwnerName()
-        editingTractor?.let { populateFields(it) }
+        editingTractor?.let { populateFields(it) } ?: run {
+            checkLocationPermission()
+        }
         setupClickListeners()
         observeViewModel()
+    }
+
+    private fun checkLocationPermission() {
+        when {
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ) == PackageManager.PERMISSION_GRANTED -> {
+                detectLocation()
+            }
+            else -> {
+                requestPermissionLauncher.launch(
+                    arrayOf(
+                        Manifest.permission.ACCESS_FINE_LOCATION,
+                        Manifest.permission.ACCESS_COARSE_LOCATION
+                    )
+                )
+            }
+        }
+    }
+
+    private fun detectLocation() {
+        try {
+            fusedLocationClient.lastLocation.addOnSuccessListener { location ->
+                location?.let {
+                    val geocoder = Geocoder(this, Locale.getDefault())
+                    val addresses = geocoder.getFromLocation(it.latitude, it.longitude, 1)
+                    if (!addresses.isNullOrEmpty()) {
+                        val county = addresses[0].adminArea
+                        if (county != null) {
+                            val matchedCounty = Constants.COUNTIES.find { c ->
+                                county.contains(c, ignoreCase = true)
+                            }
+                            if (matchedCounty != null) {
+                                binding.actvCounty.setText(matchedCounty, false)
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (e: SecurityException) {
+            // Permission denied
+        }
     }
 
     private fun setupToolbar() {
@@ -111,6 +176,10 @@ class AddEditTractorActivity : AppCompatActivity() {
     private fun setupClickListeners() {
         binding.ivTractorImage.setOnClickListener { openImagePicker() }
         binding.btnSelectImage.setOnClickListener { openImagePicker() }
+
+        binding.countyLayout.setEndIconOnClickListener {
+            checkLocationPermission()
+        }
 
         binding.btnSaveTractor.setOnClickListener {
             if (validateInputs()) saveTractor()

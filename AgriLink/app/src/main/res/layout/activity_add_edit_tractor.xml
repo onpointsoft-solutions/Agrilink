@@ -177,7 +177,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:hint="@string/county">
+                android:hint="@string/county"
+                app:endIconDrawable="@drawable/ic_location"
+                app:endIconMode="custom"
+                app:endIconTint="@color/primary_green">
                 <AutoCompleteTextView
                     android:id="@+id/actvCounty"
                     android:layout_width="match_parent"
